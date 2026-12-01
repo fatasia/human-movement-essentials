@@ -932,8 +932,9 @@ def f_jingang():
         T(ax, x + 18, y + 116, direc, 11.5, color=TEXT)
         T(ax, x + 18, y + 140, "第 1–2 部两来源一致" if i < 2 else "动作分解见 10.4.2",
           10.5, color=c if i < 2 else MUTED)
-    box(ax, 20, H - 72, W - 40, 38, fc="#F6F8FA", ec=GRID)
-    T(ax, 36, H - 53, "出处：米晶子《八部金刚功 八部长寿功》，中医古籍出版社 2021-09，ISBN 9787515222813。", 11.5)
+    box(ax, 20, H - 92, W - 40, 58, fc="#F6F8FA", ec=GRID)
+    T(ax, 36, H - 73, "源流：张至顺（米晶子）道长所传；整理本《八部金刚功 八部长寿功》，中医古籍出版社 2021-09。", 11.5)
+    T(ax, 36, H - 52, "动作序列参考张至顺道长带练视频（BV1cv4y147kE）及网络整理稿。", 11.5, color=MUTED)
     credit(ax, W, H)
     save(fig, OUT / "dg-jingang-8.png")
 
