@@ -10,6 +10,10 @@
 
 > **证据截止**：2026 年 12 月 ｜ **用途**：自学与教学参考，不替代诊断和治疗 ｜ 遇红旗征象（见 [9.2](docs/09-differentiation.md)）请就医
 
+**📖 在线阅读（推荐）**：<https://fatasia.github.io/human-movement-essentials/>
+
+> 带侧边栏、全文搜索、上一章/下一章；脑图与示意图可点击放大。仓库里的 Markdown 也可直接在 GitHub 上逐章阅读。
+
 ## 这是什么
 
 把六本书的核心压缩、打通，写成一本可自学的手册：
@@ -133,17 +137,20 @@
 
 教科书原图受版权保护，未收录；请对照原书图号阅读。完整清单见 [14.5](docs/14-resources.md)。
 
-## 重新生成图表
+## 重新生成图表与站点
 
 需要 Python 3、matplotlib、numpy，以及系统中文字体：
 
 ```bash
 python tools/build_mindmaps.py      # tools/mindmaps/*.json -> mindmaps/*.png
 python tools/build_diagrams.py      # -> images/dg-*.png
+python tools/check_docs.py          # 链接 / 结构 / 禁用词校验
 ```
 
 - 脑图 JSON 的叶子写成 `关键词|一句话说明`，竖线前加粗；`\n` 表示强制换行。
 - 示意图在 `tools/build_diagrams.py` 里一函数一图，注册进 `FIGURES`。
+
+**在线阅读站**由 `index.html`（docsify）+ `_sidebar.md` 驱动，GitHub Pages 直接托管 `main` 分支根目录，无需构建。改完 Markdown 推上去即可生效。
 
 ## 版本说明
 
