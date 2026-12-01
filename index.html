@@ -60,10 +60,20 @@
       },
       copyCode: { buttonText: '复制', errorText: '复制失败', successText: '已复制' },
       plugins: [
-        // 图片点击后用新标签打开原图（脑图/示意图放大看）
+        // 修正 <details> 等原生 HTML 里的相对图片路径（docsify 只改写 Markdown 语法生成的图片）
+        // 同时让图片点击后用新标签打开原图（脑图/示意图放大看）
         function (hook) {
           hook.doneEach(function () {
+            var base = location.pathname.replace(/[^/]*$/, '');
+            var route = decodeURIComponent(location.hash.replace(/^#\/?/, '').split('?')[0]);
+            if (!route) route = 'README.md';
+            var dir = route.indexOf('/') >= 0 ? route.slice(0, route.lastIndexOf('/') + 1) : '';
+
             document.querySelectorAll('.markdown-section img').forEach(function (img) {
+              var raw = img.getAttribute('src');
+              if (raw && !/^(https?:|data:|\/)/i.test(raw)) {
+                img.src = base + dir + raw;   // 浏览器会自动规范化 ../
+              }
               if (img.dataset.zoomable) return;
               img.dataset.zoomable = '1';
               img.style.cursor = 'zoom-in';
