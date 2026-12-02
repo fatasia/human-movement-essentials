@@ -61,22 +61,39 @@
 
 > ⚠️ 除 *Anatomy Trains* 外，版次、年份与中文译本状态**均为凭记忆**，购买前请核对。
 
-| # | 书 | 作者 | 一句话理由 | 中文译本 |
-|---|---|---|---|---|
-| 1 | *Diagnosis and Treatment of Movement Impairment Syndromes* | Shirley Sahrmann | 以"运动障碍综合征、方向性偏好"把疼痛归因于重复的动作与姿势模式，是动作评估体系的源头 | 据印象有，书名待核 |
-| 2 | *Low Back Disorders*（第 3 版） | Stuart McGill | 用实验室生物力学数据建立脊柱稳定与耐力训练框架 | 有，书名待核 |
-| 3 | *Back Mechanic* | Stuart McGill | 面向患者的自我评估与"去除致痛动作"步骤书 | 据印象《腰背维修师》，待核 |
-| 4 | *Movement: Functional Movement Systems* | Gray Cook | 功能性动作筛查与纠正策略的标准教材 | 有，书名待核 |
-| 5 | *Kinesiology of the Musculoskeletal System*（第 3 版） | Donald Neumann | 最详尽的肌动学教材，逐关节的力矩与肌电分析 | 第 2 版有中译，待核 |
-| 6 | *Fundamentals of Biomechanics*（第 3 版） | Duane Knudson | 生物力学入门最清晰的一本，定量而不吓人 | 不详 |
-| 7 | *Basic Biomechanics*（第 8 版） | Susan Hall | 经典入门教材，力学基础 + 应用案例 | 有，待核 |
-| 8 | *Fascial Fitness*（第 2 版） | Schleip & Baker | 筋膜导向训练原则的系统专著 | 不详 |
-| 9 | *Explain Pain*（第 2 版） | Butler & Moseley | 疼痛科学教育与 PNE 的原典 | 不详 |
-| 10 | *Exercised* / *The Story of the Human Body* | Daniel Lieberman | 从进化视角解释"为何没进化去运动却需要运动" | 后者有中译《人体的故事》，待核 |
-| 11 | *Attention and Motor Skill Learning* | Gabriele Wulf | 外部注意焦点提升运动学习的奠基专著 | 不详 |
-| 12 | *Myofascial Pain and Dysfunction: The Trigger Point Manual* | Travell & Simons | 激痛点诊断与治疗的经典 | 有，待核 |
-| 13 | *Assessment and Treatment of Muscle Imbalance: The Janda Approach* | Page、Frank、Lardner | 扬达"交叉综合征/慢性运动功能紊乱"的体系化 | 据印象有，待核 |
-| 14 | *Anatomy Trains*（第 4 版） | Thomas Myers | 肌筋膜经线地图；第 5 版 2027-02-08 出版（已核实） | 有（关玲译） |
+**动作评估与脊柱（1–4）**
+
+| 书名与作者 | 阅读价值与译本 |
+|---|---|
+| 1. *Diagnosis and Treatment of Movement Impairment Syndromes*<br>Shirley Sahrmann | 以"运动障碍综合征、方向性偏好"把疼痛归因于重复的动作与姿势模式，是动作评估体系的源头<br>**中译：** 据印象有，书名待核 |
+| 2. *Low Back Disorders*（第 3 版）<br>Stuart McGill | 用实验室生物力学数据建立脊柱稳定与耐力训练框架<br>**中译：** 有，书名待核 |
+| 3. *Back Mechanic*<br>Stuart McGill | 面向患者的自我评估与"去除致痛动作"步骤书<br>**中译：** 据印象《腰背维修师》，待核 |
+| 4. *Movement: Functional Movement Systems*<br>Gray Cook | 功能性动作筛查与纠正策略的标准教材<br>**中译：** 有，书名待核 |
+
+**肌动学与生物力学（5–7）**
+
+| 书名与作者 | 阅读价值与译本 |
+|---|---|
+| 5. *Kinesiology of the Musculoskeletal System*（第 3 版）<br>Donald Neumann | 最详尽的肌动学教材，逐关节的力矩与肌电分析<br>**中译：** 第 2 版有中译，待核 |
+| 6. *Fundamentals of Biomechanics*（第 3 版）<br>Duane Knudson | 生物力学入门最清晰的一本，定量而不吓人<br>**中译：** 不详 |
+| 7. *Basic Biomechanics*（第 8 版）<br>Susan Hall | 经典入门教材，力学基础 + 应用案例<br>**中译：** 有，待核 |
+
+**筋膜、疼痛与运动学习（8–11）**
+
+| 书名与作者 | 阅读价值与译本 |
+|---|---|
+| 8. *Fascial Fitness*（第 2 版）<br>Schleip & Baker | 筋膜导向训练原则的系统专著<br>**中译：** 不详 |
+| 9. *Explain Pain*（第 2 版）<br>Butler & Moseley | 疼痛科学教育与 PNE 的原典<br>**中译：** 不详 |
+| 10. *Exercised* / *The Story of the Human Body*<br>Daniel Lieberman | 从进化视角解释"为何没进化去运动却需要运动"<br>**中译：** 后者有中译《人体的故事》，待核 |
+| 11. *Attention and Motor Skill Learning*<br>Gabriele Wulf | 外部注意焦点提升运动学习的奠基专著<br>**中译：** 不详 |
+
+**肌肉失衡与经线（12–14）**
+
+| 书名与作者 | 阅读价值与译本 |
+|---|---|
+| 12. *Myofascial Pain and Dysfunction: The Trigger Point Manual*<br>Travell & Simons | 激痛点诊断与治疗的经典<br>**中译：** 有，待核 |
+| 13. *Assessment and Treatment of Muscle Imbalance: The Janda Approach*<br>Page、Frank、Lardner | 扬达"交叉综合征/慢性运动功能紊乱"的体系化<br>**中译：** 据印象有，待核 |
+| 14. *Anatomy Trains*（第 4 版）<br>Thomas Myers | 肌筋膜经线地图；第 5 版 2027-02-08 出版（已核实）<br>**中译：** 有（关玲译） |
 
 ### 14.2.1 中文古籍（第 11 章所引）
 

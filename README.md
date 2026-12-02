@@ -29,6 +29,8 @@
 
 并补上六本书没讲、但你绕不开的四块：**运动康复、体态调整、问题辨证**，以及一章 **东方身体观**与现代科学的对照。
 
+**按任务查**：[六书知识点覆盖与盲区](docs/coverage.md) · [动作库：从起始位到复测](docs/exercises.md)
+
 ## 目录
 
 | 层 | 章 | 一句话 |
@@ -40,10 +42,10 @@
 | 结构 | [04 运动生理学](docs/04-physiology.md) | 肌肉听神经的，能量系统听强度的 |
 | 整合 | [05 解剖列车](docs/05-anatomy-trains.md) | 从"肌肉"换到"线"看身体 |
 | 整合 | [06 身体解读](docs/06-bodyreading.md) | 只说你看到的，不下结论 |
-| 应用 | [07 运动康复](docs/07-rehab.md) | 损伤 = 负荷 > 能力；康复 = 降负荷 + 提能力 |
+| 应用 | [07 运动康复](docs/07-rehab.md) | 负荷与能力如何匹配？何时先保护或转诊？ |
 | 应用 | [08 体态调整](docs/08-posture.md) | 改习惯 + 改能力，而不是"掰正骨头" |
 | 应用 | [09 问题辨证](docs/09-differentiation.md) | 一查红旗，二定来源，三辨组织，四判性质，五选方向 |
-| 功法 | [10 站桩 · 八部金刚功 · 等长训练](docs/10-isometric-zhanzhuang.md) | 长度不变而持续发力，差别在强度、时间、意图 |
+| 功法 | [10 站桩 · 八部金刚功 · 等长训练](docs/10-isometric-zhanzhuang.md) | 哪些阶段近似等长？哪些阶段是在负重下移动？ |
 | 观念 | [11 东方身体观](docs/11-east.md) | 借其法，验其效，不迷其名 |
 | 整合 | [12 整合案例](docs/12-case.md) | 十二章不是一个一个用的，是同时用的 |
 | 证据 | [13 前沿证据](docs/13-frontier.md) | 11 条反常识 + 未核实项清单 |
@@ -106,7 +108,7 @@
 
 ## 三条使用纪律
 
-1. **A 级可以指导训练**，但要看清样本量与人群。
+1. **A 表示出处核过，不代表疗效确定**。先看研究人群、对照和结局，再判断能否迁移；个人康复不能直接套用组平均值。
 2. **B 级可放心用于理解**，注意教材之间也会有分歧。
 3. **C 级可以借其法，不可当证据**。
 
@@ -116,11 +118,14 @@
 
 | 项 | 数量 |
 |---|---|
-| 正文章节 | 15（00–14） |
+| 正文 | 15 章（00–14）+ 动作库 + 六书覆盖对照，约 9.2 万汉字 |
 | 脑图 | 13 张（`mindmaps/`） |
-| 自绘示意图 | 22 张（`images/dg-*.png`） |
+| 自绘示意图 | 22 张（`images/dg-*.png`）+ 1 组三视图观察练习图 |
 | 开放版权图 | 7 张（`images/wb-*`） |
-| 原书覆盖对照表 | 12 章章末各一张 |
+| 动作库 | 13 张动作卡 + 1 张评估卡（[docs/exercises.md](docs/exercises.md)） |
+| 六书覆盖对照 | 77 个主题逐条映射（[docs/coverage.md](docs/coverage.md)） |
+
+> 覆盖对照的"主干"表示手册对该主题有可教的内容，**不表示已与原书逐页核对**，也不表示相关疗法已获临床验证。仍有 2 项标为"部分"，原因见该表。
 
 ## 图片来源与许可
 
@@ -134,6 +139,7 @@
 | `images/wb-zhan-zhuang.jpg` | 站桩 | Wikimedia Commons，Jonathan Bluestein，[CC BY 3.0](https://commons.wikimedia.org/wiki/File:Nitzan_Oren_practicing_Zhan_Zhuang.jpg) |
 | `images/wb-tai-chi-park.jpg` | 太极晨练 | Wikimedia Commons，Lars Mongs，[CC BY 4.0](https://commons.wikimedia.org/wiki/File:Peking,_Tai_Chi_i_morgontimmarna.jpg) |
 | `images/wb-tuina-chart.jpg` | 清代推拿图 | Wikimedia Commons，Wellcome Collection，[CC BY 4.0](https://commons.wikimedia.org/wiki/File:Paediatric_palm_massage_(tuina)_chart,_Chinese_woodcut_Wellcome_L0037873.jpg) |
+| `images/bodyreading-three-views.png` | 身体解读三视图观察练习 | **本项目原创**（可重绘源 `bodyreading-three-views.svg`），模拟人物，非真人 |
 
 教科书原图受版权保护，未收录；请对照原书图号阅读。完整清单见 [14.5](docs/14-resources.md)。
 

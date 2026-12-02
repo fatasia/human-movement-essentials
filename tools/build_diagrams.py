@@ -88,7 +88,7 @@ def f_arthro():
     # ① 凸面在凹面上动
     x = 20
     cx, cy = x + 146, y + 168
-    xs, ys = arc_pts((cx, cy + 112), 112, 52, 128)
+    xs, ys = arc_pts((cx, cy - 112), 112, -128, -52)
     ax.plot(xs, ys, lw=12, color="#94A3B8", solid_capstyle="round", zorder=3)
     ax.add_patch(Circle((cx, cy - 34), 34, fc="#FDE2C8", ec=AMBER, lw=2.2, zorder=4))
     ax.add_patch(Circle((cx, cy - 34), 4, fc=AMBER, ec="none", zorder=5))
@@ -137,7 +137,7 @@ def f_arthro():
 
     ny = y + ph + 12
     box(ax, 20, ny, 920, 46, fc=PANEL, ec="none")
-    T(ax, 36, ny + 23, "临床用法：活动受限时先想「滑动够不够」。肩外展时肱骨头若向下滑动不足，就会向上滚、顶住肩峰 → 撞击样疼痛。",
+    T(ax, 36, ny + 23, "读图：滚与滑是相对运动的几何模型；仅看抬手角度，不能测到肱骨头滑动或定位疼痛组织。",
       12.5, color=TEXT)
     credit(ax, W, H)
     save(fig, OUT / "dg-arthrokinematics.png")
@@ -206,7 +206,7 @@ def f_levers():
     W, H = 960, 412
     fig, ax = canvas(W, H)
     heading(ax, 20, 26, "杠杆三型：人体绝大多数是「费力杠杆」", "费力的代价，换来肢体末端的速度与幅度；力矩 = 力 × 垂直力臂")
-    data = [("Ⅰ 类：支点在中间", "例：点头（寰枕关节）", 0.50, 0.22, 0.80, "等臂：既不省力也不费力"),
+    data = [("Ⅰ 类：支点在中间", "例：点头（寰枕关节）", 0.50, 0.22, 0.80, "是否省力取决于两侧力臂"),
             ("Ⅱ 类：负荷在中间", "例：提踵（跖骨头为支点）", 0.16, 0.50, 0.86, "省力：力臂 > 阻力臂"),
             ("Ⅲ 类：力在中间", "例：屈肘（肱二头肌）", 0.16, 0.88, 0.32, "费力：力臂 < 阻力臂")]
     pw, gap, y, ph = 293, 20, 74, 324
@@ -222,9 +222,10 @@ def f_levers():
                              fc=INK, ec="none", zorder=4))
         ax.add_patch(Circle((fx, by), 4.5, fc="white", ec=INK, lw=2, zorder=6))
         arrow(ax, (lx, by - 74), (lx, by - 6), AMBER, lw=3.2, ms=17)
-        arrow(ax, (ex_, by + 76), (ex_, by + 8), BLUE, lw=3.2, ms=17)
+        effort = ((ex_, by - 74), (ex_, by - 6)) if i == 0 else ((ex_, by + 76), (ex_, by + 8))
+        arrow(ax, *effort, BLUE, lw=3.2, ms=17)
         T(ax, lx, by - 88, "负荷 W", 12.5, "bold", AMBER, ha="center")
-        T(ax, ex_, by + 92, "肌力 F", 12.5, "bold", BLUE, ha="center")
+        T(ax, ex_, by - 88 if i == 0 else by + 92, "肌力 F", 12.5, "bold", BLUE, ha="center")
         T(ax, fx, by + 52, "支点", 11.5, color=MUTED, ha="center")
         dy = by + 128
         for a, b, c, lab in ((min(fx, ex_), max(fx, ex_), BLUE, "力臂"), (min(fx, lx), max(fx, lx), AMBER, "阻力臂")):
@@ -239,39 +240,21 @@ def f_levers():
 
 # ---------------------------------------------------------------- 5 供能系统
 def f_energy():
-    W, H = 960, 392
+    W, H = 960, 352
     fig, ax = canvas(W, H)
-    heading(ax, 20, 26, "三大供能系统：强度决定谁上场，而不是时间",
-            "横轴为示意时间刻度；纵轴为各系统对输出功率的贡献（%）。三系统始终同时在跑，只是比例在变")
-    x0, x1, y0, y1 = 90, 930, 92, 306
-    labels = ["0", "5秒", "10秒", "30秒", "1分", "2分", "5分", "10分", "30分", "1小时+"]
-    n = len(labels)
-    X = [x0 + i * (x1 - x0) / (n - 1) for i in range(n)]
-    zones = [(0, 2, "磷酸原主导", AMBER), (2, 5, "糖酵解主导", RED), (5, 9, "有氧主导", BLUE)]
-    for a, b, name, c in zones:
-        xa, xb = X[a] - (X[1] - X[0]) / 2 if a else X[0], X[b] + (X[1] - X[0]) / 2 if b < n - 1 else X[n - 1]
-        ax.add_patch(Rectangle((xa, y0), xb - xa, y1 - y0, fc=c, alpha=0.07, ec="none", zorder=1))
-        T(ax, (xa + xb) / 2, y0 - 14, name, 12.5, "bold", c, ha="center")
-    ax.plot([x0, x1], [y1, y1], color="#9CA3AF", lw=1.2)
-    for i, lab in enumerate(labels):
-        ax.plot([X[i], X[i]], [y1, y1 + 5], color="#9CA3AF", lw=1.2)
-        T(ax, X[i], y1 + 18, lab, 11.5, color=MUTED, ha="center")
-    T(ax, x0 - 14, y0 - 14, "100", 11, color=MUTED, ha="right")
-    T(ax, x0 - 14, y1 - 4, "0", 11, color=MUTED, ha="right")
-    curves = [("磷酸原系统（ATP-CP）", [100, 84, 70, 32, 14, 6, 3, 2, 1, 1], AMBER,
-               "功率最高，储量只够 6–8 秒"),
-              ("糖酵解系统", [2, 36, 52, 66, 62, 38, 16, 8, 4, 2], RED, "产乳酸；1–2 分钟见顶"),
-              ("有氧氧化系统", [0, 10, 18, 36, 52, 72, 86, 92, 95, 96], BLUE, "功率低，但几乎无限")]
-    for name, vals, c, note in curves:
-        pts = [(X[i], ymap(v, 0, 100, y0, y1)) for i, v in enumerate(vals)]
-        smooth(ax, pts, c, lw=2.8)
-    notes = [(X[2] + 14, y0 + 12, "磷酸原系统：功率最高，储量只够 6–8 秒", AMBER, "left"),
-             (X[3] + 8, ymap(84, 0, 100, y0, y1), "糖酵解系统：产乳酸，1–2 分钟见顶", RED, "left"),
-             (x1, ymap(60, 0, 100, y0, y1), "有氧氧化系统：功率低，但几乎无限", BLUE, "right")]
-    for xx, yy, s, c, ha in notes:
-        T(ax, xx, yy, s, 12.5, "bold", c, ha=ha)
-    T(ax, 20, H - 18, "读法：冲刺靠磷酸原，1 分钟左右的强度靠糖酵解，拉长的时间靠有氧。间歇训练的意义 = 让有氧系统去「还磷酸原的债」。",
-      12.5, color=TEXT)
+    heading(ax, 20, 26, "三种供能途径始终共同工作", "比较同一个人的三种任务。不是按秒切换系统；强度、持续时间以及间歇都会改变相对贡献。")
+    tasks = [
+        ("短时全力起跑", AMBER, "要在很短时间内提高 ATP 再合成速率。", "磷酸肌酸能迅速供能，储量有限。", "同一起跑中糖酵解与氧化也在工作。"),
+        ("连续高强度跑", RED, "用力仍大，维持时间比起跑更长。", "糖酵解供应增加，氧化贡献也上升。", "不能只凭乳酸值倒推出三者的比例。"),
+        ("轻松长跑与组间恢复", BLUE, "输出功率较低，但需维持得更久。", "氧化供能可利用糖和脂肪。", "在组间休息时也支持磷酸肌酸再合成。"),
+    ]
+    for i, (title, color, *lines) in enumerate(tasks):
+        x = 20 + i * 310
+        box(ax, x, 82, 299, 184, fc=PANEL, ec=GRID)
+        T(ax, x + 13, 108, title, 16, "bold", color)
+        for j, line in enumerate(lines):
+            T(ax, x + 13, 146 + j * 39, line, 13, color=INK)
+    T(ax, 20, 304, "自测：同样跑 30 秒，全力冲刺和轻松慢跑的强度不同，为什么不能用同一张百分比图？", 14, "bold", INK)
     credit(ax, W, H)
     save(fig, OUT / "dg-energy-systems.png")
 
@@ -340,8 +323,8 @@ def f_healing():
         ax.add_patch(Rectangle((xa, ly), xb - xa, 28, fc=c, alpha=al, ec="white", lw=2, zorder=2))
         T(ax, (xa + xb) / 2, ly + 14, sname, 11.5, "bold", "white" if al > 0.6 else INK, ha="center", zorder=4)
     box(ax, 20, 300, 920, 52, fc=PANEL, ec="none")
-    T(ax, 36, 316, "「完全静养」会让愈合后的组织排列杂乱、强度不足；负荷是给胶原指方向的信号。", 12.5, color=TEXT)
-    T(ax, 36, 338, "判断标准用 24 小时法则：训练后次日疼痛不加重、肿胀不增加，说明负荷合适。", 12.5, color=TEXT)
+    T(ax, 36, 316, "是否需要固定、何时允许负重，取决于损伤和术式；图中分期相互重叠，不是开练日期。", 12.5, color=TEXT)
+    T(ax, 36, 338, "次日反应只是线索，还需看肿胀、功能与医嘱；没有疼痛不等于组织已经恢复。", 12.5, color=TEXT)
     credit(ax, W, H)
     save(fig, OUT / "dg-tissue-healing.png")
 
@@ -350,11 +333,11 @@ def f_healing():
 def f_ladder():
     W, H = 960, 384
     fig, ax = canvas(W, H)
-    heading(ax, 20, 26, "康复阶梯：按标准升级，不按日历", "每一级都有「过关标准」；下一级出问题，常常是上一级没过关")
-    steps = [("1 镇痛", "疼痛 ≤ 3/10\n24 小时不加重", RED),
-             ("2 活动度", "达到对侧 90% 以上\n关节滑动无受限", AMBER),
+    heading(ax, 20, 26, "康复进阶：结合时间、组织保护与功能表现", "每一级都有「过关标准」；下一级出问题，常常是上一级没过关")
+    steps = [("1 镇痛", "症状在允许范围\n24 小时不加重", RED),
+             ("2 活动度", "达到任务所需幅度\n关节滑动无受限", AMBER),
              ("3 运动控制", "无痛等长收缩\n动作模式正确", GREEN),
-             ("4 力量", "左右对称 ≥ 90%\n全程无痛", TEAL),
+             ("4 力量", "力量达到个体目标\n全程无痛", TEAL),
              ("5 爆发与速度", "落地、变向无恐惧\n力量速率达标", BLUE),
              ("6 专项与重返", "完成专项训练量\n心理准备就绪", INDIGO)]
     sw, bottom = 140, 318
@@ -559,7 +542,7 @@ def f_decision():
         node(x, y, 270, 46, s, fc=PANEL)
     for y0, y1 in ((106, 137), (183, 213), (259, 289), (335, 377)):
         arrow(ax, (cx, y0), (cx, y1), MUTED, lw=1.8, ms=12)
-    node(840, 160, 200, 56, "转诊：影像 / 医学评估", fc=RED, alpha=0.14, ec=RED, tc=RED)
+    node(840, 160, 200, 56, "就医评估；急症立即急诊", fc=RED, alpha=0.14, ec=RED, tc=RED)
     elbow(ax, [(cx + 135, 160), (738, 160)], RED)
     T(ax, 700, 150, "有", 12.5, "bold", RED)
     node(840, 236, 200, 64, "想神经病理性 / 中枢敏化 /\n内脏牵涉：疼痛教育 + 分级暴露", fc=PURPLE, alpha=0.12, ec=PURPLE, tc=PURPLE, size=11.5)
@@ -572,7 +555,7 @@ def f_decision():
     node(840, 400, 210, 56, "控制不足\n稳定 · 力量 · 运动控制", fc=RED, alpha=0.12, ec=RED, tc=RED)
     elbow(ax, [(cx + 135, 400), (733, 400)], RED)
     T(ax, 700, 390, "否", 12.5, "bold", RED)
-    node(cx, 486, 620, 46, "⑤ 负荷处方：按组织选工具（肌腱慢速大阻力 · 肌肉渐进力量 · 骨冲击负荷 · 软骨低冲击 · 神经滑动）",
+    node(cx, 486, 620, 46, "⑤ 确认可练后：按任务选一个可耐受变式；记录当次与次日功能，再决定是否调整",
          fc=TEAL, alpha=0.14, ec=TEAL, tc=INK, size=12)
     elbow(ax, [(140, 428), (140, 486), (cx - 314, 486)], MUTED)
     elbow(ax, [(840, 428), (840, 486), (cx + 314, 486)], MUTED)
@@ -661,7 +644,7 @@ def f_canister():
 def f_load():
     W, H = 960, 372
     fig, ax = canvas(W, H)
-    heading(ax, 20, 26, "损伤的本质：负荷 > 能力", "康复只有两条路 —— 把负荷降下来，把能力提上去；其余都是手段")
+    heading(ax, 20, 26, "负荷与能力：训练耐受的简化模型", "两条线是教学示意，不能测定个人损伤阈值。外伤、疾病与疼痛需要分别评估。")
     pw, gap, y, ph = 450, 20, 74, 264
     for i in range(2):
         box(ax, 20 + i * (pw + gap), y, pw, ph, fc="white", ec=GRID)
@@ -685,8 +668,8 @@ def f_load():
     spike = 0.55 + 0.12 * np.sin(9 * t) + 0.05 * np.sin(31 * t)
     spike = np.where((t > 0.52) & (t < 0.62), spike + 0.42, spike)
     cap1 = 0.62 + 0.10 * t
-    panel(20, "① 训练量骤增 → 损伤", "负荷冲破了能力上限（跑量翻倍、新动作、新鞋）", spike, cap1, TEAL, AMBER,
-          [(0.57, 1.03, "负荷 > 能力 → 损伤", RED, 10, -16, "left")])
+    panel(20, "① 训练量骤增：留意耐受变化", "观察负荷变化，不从一次峰值直接判定损伤", spike, cap1, TEAL, AMBER,
+          [(0.57, 1.03, "负荷骤增，应复核反应", RED, 10, -16, "left")])
     load2 = np.where(t < 0.2, 0.78 + 0.05 * np.sin(19 * t), 0.30 + 0.07 * np.sin(15 * t) + 0.22 * np.clip((t - 0.3), 0, 0.7))
     cap2 = 0.50 + 0.03 * t + 0.45 * np.clip((t - 0.15) / 0.85, 0, 1) ** 1.2
     panel(490, "② 康复：降负荷 + 提能力", "先减到能力以下（可耐受），再一点点抬高能力，让负荷重新被「接住」", load2, cap2, TEAL, AMBER,
@@ -809,7 +792,7 @@ def f_bp():
     box(ax, 20, H - 92, W - 40, 72, fc="#F6F8FA", ec=GRID)
     T(ax, 36, H - 72, "亚型：靠墙静蹲对收缩压最优（SUCRA 90.4%，MD 10.47 mmHg，95% CI 6.3–14.8）；跑步对舒张压最优（91.3%）。", 11.5)
     T(ax, 36, H - 52, "高血压人群的降幅更大。五组对比均 p<0.001。数字来自摘要，未逐字读 PDF。", 11.5, color=MUTED)
-    T(ax, 36, H - 32, "启示：低强度、长时间、可坚持的等长，降压效率高于「更累」的 HIIT。", 11.5, "bold", INK)
+    T(ax, 36, H - 32, "研究比较多周训练后的静息血压，不是当下运动时的血压；组平均排序不是个体处方。", 11.5, "bold", INK)
     credit(ax, W, H)
     save(fig, OUT / "dg-bp-comparison.png")
 

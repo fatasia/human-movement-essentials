@@ -17,5 +17,7 @@
 
 ---
 
+- [动作库 · 练习与复测](/docs/exercises.md)
+- [六书知识点覆盖与盲区](/docs/coverage.md)
 - [研究笔记（原始证据底稿）](/docs/research-notes.md)
 - [GitHub 仓库](https://github.com/fatasia/human-movement-essentials)

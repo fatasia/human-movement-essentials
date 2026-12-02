@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 570" role="img" aria-labelledby="title desc"><title id="title">同一模拟人物两次站立：前、右侧、背</title><desc id="desc">A 时右肩标点略低，侧面耳点在肩点前；B 时双肩标点齐平，耳点仍在肩点前。青点是受试者右肩，不是镜像的右侧。</desc><style>text{font:17px sans-serif;fill:#203846}.body{stroke:#344e58;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.ref{stroke:#83989f;stroke-dasharray:4 4}.r{fill:#007567}.l{fill:white;stroke:#344e58;stroke-width:2}</style><rect width="720" height="570" fill="#faf9f3"/>
+<text x="150" y="29" text-anchor="middle">前面</text>
+<text x="375" y="29" text-anchor="middle">右侧面 · 面朝右</text>
+<text x="600" y="29" text-anchor="middle">背面</text>
+<text x="12" y="80">A</text>
+<g transform="translate(150 50)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><ellipse cy="22" rx="15" ry="18"/><path d="M0 40V48 M-30 63L0 48 30 53 M-30 63L-42 107  -43 133 M30 53L42 107 43 133 M-30 63L-19 117H19L30 53 M-19 117L-17 157 -19 204H-28 M19 117L17 157 19 204H28"/></g>
+<circle class="r" cx="-30" cy="63" r="5"/>
+<circle class="l" cx="30" cy="53" r="5"/>
+</g>
+<g transform="translate(375 50)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><path d="M11 41Q-4 36 0 15Q5 -2 21 5Q31 9 31 21L36 25 30 27 29 36 20 37 16 47L0 53Q-9 79 -6 104L0 117 4 157 -1 204H19 M0 53L8 89 11 126"/></g><circle class="r" cy="53" r="5"/><circle class="l" cx="12" cy="22" r="4"/>
+</g>
+<g transform="translate(600 50)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><ellipse cy="22" rx="15" ry="18"/><path d="M0 40V48 M-30 53L0 48 30 63 M-30 53L-42 107  -43 133 M30 63L42 107 43 133 M-30 53L-19 117H19L30 63 M-19 117L-17 157 -19 204H-28 M19 117L17 157 19 204H28"/></g>
+<circle class="l" cx="-30" cy="53" r="5"/>
+<circle class="r" cx="30" cy="63" r="5"/>
+</g>
+<text x="12" y="315">B</text>
+<g transform="translate(150 285)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><ellipse cy="22" rx="15" ry="18"/><path d="M0 40V48 M-30 53L0 48 30 53 M-30 53L-42 107  -43 133 M30 53L42 107 43 133 M-30 53L-19 117H19L30 53 M-19 117L-17 157 -19 204H-28 M19 117L17 157 19 204H28"/></g>
+<circle class="r" cx="-30" cy="53" r="5"/>
+<circle class="l" cx="30" cy="53" r="5"/>
+</g>
+<g transform="translate(375 285)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><path d="M11 41Q-4 36 0 15Q5 -2 21 5Q31 9 31 21L36 25 30 27 29 36 20 37 16 47L0 53Q-9 79 -6 104L0 117 4 157 -1 204H19 M0 53L8 89 11 126"/></g><circle class="r" cy="53" r="5"/><circle class="l" cx="12" cy="22" r="4"/>
+</g>
+<g transform="translate(600 285)"><path class="ref" d="M-72 53H72 M0 0V210"/>
+<g class="body"><ellipse cy="22" rx="15" ry="18"/><path d="M0 40V48 M-30 53L0 48 30 53 M-30 53L-42 107  -43 133 M30 53L42 107 43 133 M-30 53L-19 117H19L30 53 M-19 117L-17 157 -19 204H-28 M19 117L17 157 19 204H28"/></g>
+<circle class="l" cx="-30" cy="53" r="5"/>
+<circle class="r" cx="30" cy="53" r="5"/>
+</g>
+<text x="20" y="550">实心点：右肩　空心点：对侧肩或侧面耳点　虚线：绘图参照，非正常值</text></svg>
